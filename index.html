@@ -560,6 +560,7 @@ async function deduireStockCorrectif(rapportNum) {
 async function scheduleNextRevision(rapportNum) {
   const labo = document.getElementById('labo').value.trim();
   const modele = document.getElementById('modele').value;
+  const sn = document.getElementById('sn').value.trim();
   const contractType = document.getElementById('contractType').value;
   if (!labo) return { skipped: true, reason: 'no_labo' };
   if (!PROXY_CONFIG.url) return { skipped: true, reason: 'no_proxy_configured' };
@@ -573,7 +574,7 @@ async function scheduleNextRevision(rapportNum) {
   const res = await fetch(PROXY_CONFIG.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-App-Token': PROXY_CONFIG.token },
-    body: JSON.stringify({ action: 'schedule_revision', labo, modele, rapport: rapportNum, contractType, datep })
+    body: JSON.stringify({ action: 'schedule_revision', labo, modele, sn, rapport: rapportNum, contractType, datep })
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
